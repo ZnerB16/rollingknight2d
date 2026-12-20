@@ -5,6 +5,7 @@ extends Area2D
 
 var exagg_jump = false
 var player_body: Node2D = null
+@onready var death_sfx: AudioStreamPlayer2D = $DeathSFX
 
 func _ready() -> void:
 	timer.wait_time = delay
@@ -17,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	Engine.time_scale = 0.5
 	if body.can_kill == false:
 		body.is_alive = false
+		death_sfx.play()
 		death_jump()
 
 func death_jump() -> void:
