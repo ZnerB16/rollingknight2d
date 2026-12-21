@@ -70,7 +70,7 @@ func _on_anim_animation_finished() -> void:
 
 func _on_kill_area_area_entered(area: Area2D) -> void:
 	if area.name == "Killzone" and can_kill:
-		var slime = area.get_node("/root/Game/Slime_Purple")
+		var slime = area.get_parent()
 		kill_sfx.play()
 		slime.queue_free()
 		game_manager.add_kill_score()

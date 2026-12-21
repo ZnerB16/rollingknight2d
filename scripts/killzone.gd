@@ -11,15 +11,16 @@ func _ready() -> void:
 	timer.wait_time = delay
 
 func _on_body_entered(body: Node2D) -> void:
-	if exagg_jump:
-		return
-	player_body = body
-	exagg_jump = true
-	Engine.time_scale = 0.5
-	if body.can_kill == false:
-		body.is_alive = false
-		death_sfx.play()
-		death_jump()
+	if body.name == "Player":
+		if exagg_jump:
+			return
+		player_body = body
+		exagg_jump = true
+		Engine.time_scale = 0.5
+		if body.can_kill == false:
+			body.is_alive = false
+			death_sfx.play()
+			death_jump()
 
 func death_jump() -> void:
 	var jump_height = 30.0
