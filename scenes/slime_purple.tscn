@@ -73,16 +73,23 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0tnpc"]
+radius = 5.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_2p8uo"]
 radius = 5.0
 
-[node name="Slime_Purple" type="Node2D" unique_id=2017322647]
+[node name="Slime_Purple" type="RigidBody2D" unique_id=1741767157]
 script = ExtResource("1_2p8uo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=870051173]
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1195325844]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_0tnpc")
 
 [node name="Killzone" parent="." unique_id=538935798 instance=ExtResource("2_a7qdv")]
 position = Vector2(-2, 0)

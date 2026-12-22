@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://dcebq23g8wt1d" path="res://assets/sounds/jump.wav" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://c6to0ydo4wveo" path="res://assets/sounds/explosion.wav" id="4_dqkch"]
 [ext_resource type="AudioStream" uid="uid://cat8fw81io8ck" path="res://assets/sounds/tap.wav" id="5_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://co4bj6df6umea" path="res://assets/sprites/progress_bar.png" id="6_fjrip"]
+[ext_resource type="Script" uid="uid://d1yfden72am1v" path="res://scenes/roll_time_display.gd" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
 atlas = ExtResource("1_3vyb7")
@@ -294,6 +296,9 @@ size = Vector2(12, 11)
 collision_layer = 2
 script = ExtResource("1_g2els")
 
+[node name="RollTimer" type="Timer" parent="." unique_id=430127358]
+wait_time = 1.5
+
 [node name="Anim" type="AnimatedSprite2D" parent="." unique_id=399804883]
 texture_filter = 1
 position = Vector2(0, -12)
@@ -302,9 +307,6 @@ animation = &"attack"
 autoplay = "idle"
 frame = 5
 frame_progress = 1.0
-
-[node name="RollTimer" type="Timer" parent="Anim" unique_id=430127358]
-wait_time = 1.5
 
 [node name="CircleCollision" type="CollisionShape2D" parent="." unique_id=1122433888]
 position = Vector2(0, -5)
@@ -328,6 +330,27 @@ bus = &"SFX"
 stream = ExtResource("5_qlg0r")
 bus = &"SFX"
 
+[node name="Control" type="Control" parent="." unique_id=760384184]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = -20.0
+offset_right = 13.0
+offset_bottom = -13.0
+
+[node name="RollTimeDisplay" type="TextureProgressBar" parent="Control" unique_id=1926463388]
+custom_maximum_size = Vector2(8, 8)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 300.0
+scale = Vector2(0.02, 0.02)
+fill_mode = 4
+texture_under = ExtResource("6_fjrip")
+texture_progress = ExtResource("6_fjrip")
+tint_under = Color(0.34781694, 0.34781697, 0.3478169, 1)
+script = ExtResource("6_tuyoq")
+
+[connection signal="timeout" from="RollTimer" to="." method="_on_roll_timer_timeout"]
+[connection signal="timeout" from="RollTimer" to="Control/RollTimeDisplay" method="_on_roll_timer_timeout"]
 [connection signal="animation_finished" from="Anim" to="." method="_on_anim_animation_finished"]
-[connection signal="timeout" from="Anim/RollTimer" to="." method="_on_roll_timer_timeout"]
 [connection signal="area_entered" from="KillArea" to="." method="_on_kill_area_area_entered"]

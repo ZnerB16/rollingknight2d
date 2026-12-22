@@ -1,13 +1,14 @@
 extends Node
 
-var kill_score: int = 0
-var coins: int = 0
-@onready var coin_count: Label = $"../Player/Camera2D/CoinCount"
+var kills: int = 0
+@export var coins: int = 0
+signal coins_changed(new_value: int)
+signal kills_changed(new_value: int)
 
 func add_kill_score() -> void:
-	kill_score += 1
-	print(kill_score)
+	kills += 1
+	kills_changed.emit(kills)
 
 func add_coin() -> void:
 	coins += 1
-	coin_count.text = "Coins: " + str(coins)
+	coins_changed.emit(coins)
