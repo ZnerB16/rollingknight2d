@@ -10,7 +10,7 @@ var tween: Tween
 func _ready() -> void:
 	max_value = roll_timer.wait_time
 	roll_timer.one_shot = true
-	roll_timer.timeout.connect(_on_roll_timer_timeout)
+	#roll_timer.timeout.connect(_on_roll_timer_timeout)
 	visible = false
 
 

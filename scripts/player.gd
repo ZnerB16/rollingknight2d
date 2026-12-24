@@ -7,6 +7,7 @@ const ROLL_SPEED = 70
 var can_roll: bool = true
 var rolling: bool = false
 var is_alive: bool = true
+var direction = 0
 @export var can_kill: bool = false
 @onready var anim: AnimatedSprite2D = $Anim
 @onready var roll_timer: Timer = $RollTimer
@@ -26,7 +27,11 @@ func _physics_process(delta: float) -> void:
 		jump_sfx.play()
 	
 	# Movement - left, right, and roll
-	var direction := Input.get_axis("move_left", "move_right")
+	if rolling:
+		pass
+	else:
+		direction = Input.get_axis("move_left", "move_right")
+	
 	if direction:
 		velocity.x = direction * SPEED
 	else:

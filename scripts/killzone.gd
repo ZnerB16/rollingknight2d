@@ -5,6 +5,7 @@ extends Area2D
 
 var exagg_jump = false
 var player_body: Node2D = null
+var area = self
 @onready var death_sfx: AudioStreamPlayer2D = $DeathSFX
 
 func _ready() -> void:

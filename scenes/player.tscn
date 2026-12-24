@@ -334,9 +334,9 @@ bus = &"SFX"
 layout_mode = 3
 anchors_preset = 0
 offset_left = 6.0
-offset_top = -20.0
+offset_top = -18.0
 offset_right = 13.0
-offset_bottom = -13.0
+offset_bottom = -11.0
 
 [node name="RollTimeDisplay" type="TextureProgressBar" parent="Control" unique_id=1926463388]
 custom_maximum_size = Vector2(8, 8)
